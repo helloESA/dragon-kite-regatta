@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Dragon Kite Regatta — cut their string, steal their boost</title>
+<style>
+@font-face{font-family:Erica;src:url('fonts/EricaOne.ttf')}
+@font-face{font-family:Fredoka;src:url('fonts/Fredoka.ttf')}
+@font-face{font-family:Nunito;src:url('fonts/Nunito.ttf')}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#aee6dd;font-family:Fredoka,sans-serif;color:#173f3a}
+#gl{position:absolute;inset:0}
+canvas{display:block}
+.hud{position:absolute;z-index:5;pointer-events:none}
+.plaque{background:#7a4a21;border:3px solid #4c2c10;border-radius:14px;color:#fff3d6;
+  box-shadow:0 4px 0 rgba(23,63,58,.35);padding:8px 14px}
+#lapBox{top:14px;left:14px;min-width:188px;transform:rotate(-1.6deg);
+  border-radius:6px 18px 6px 18px}
+#lapBox:before,#lapBox:after{content:'';position:absolute;top:-13px;width:3px;height:14px;background:#4c2c10}
+#lapBox:before{left:26px}#lapBox:after{right:26px}
+#lapBox .big{font-size:26px;line-height:1.05}
+#lapBox .big b{color:#ffcf4d}
+#lapBox .small{font-family:Nunito;font-size:14px;color:#ffe3ae}
+#windBox{top:14px;right:14px;min-width:212px;background:#173f3a;border-color:#ffcf4d;
+  border-radius:18px 6px 18px 6px;transform:rotate(1.4deg)}
+#windBox .big{font-size:17px;color:#7fe0c3}
+#windBox .small{font-family:Nunito;font-size:14px;color:#fff3d6}
+#logo{top:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;
+  background:#fff3d6;border:3px solid #173f3a;border-radius:14px;padding:6px 16px 6px 10px}
+#logo .kiteMark{width:26px;height:26px;background:linear-gradient(135deg,#e84393 50%,#ffcf4d 50%);
+  transform:rotate(45deg);border:2px solid #173f3a;border-radius:4px;flex:none}
+#logo .name{font-family:Erica;font-size:21px;color:#c73e2e;line-height:1;white-space:nowrap}
+#logo .sub{font-size:11px;letter-spacing:5px;color:#173f3a}
+#banner{top:19%;left:50%;transform:translate(-50%,0) rotate(-3deg);background:#e94f3d;color:#fff;
+  border:3px solid #fff3d6;border-radius:14px;padding:10px 26px;font-size:30px;opacity:0;
+  transition:opacity .18s;box-shadow:0 6px 0 rgba(23,63,58,.35);white-space:nowrap}
+#banner.show{opacity:1}
+#bendToast{top:31%;left:50%;transform:translateX(-50%);background:rgba(23,63,58,.88);color:#ffcf4d;
+  border-radius:999px;padding:5px 18px;font-size:16px;opacity:0;transition:opacity .25s;white-space:nowrap}
+#bendToast.show{opacity:1}
+#mapBox{left:14px;bottom:14px;background:#fff3d6;border:3px solid #7a4a21;
+  border-radius:16px 4px 16px 4px;padding:8px 10px 4px;transform:rotate(1deg)}
+#mapBox .cap{text-align:center;color:#7a4a21;font-size:12px;letter-spacing:1px}
+#itemBox{right:14px;bottom:14px;width:172px;text-align:center;border-color:#ffcf4d;
+  border-radius:50% 50% 46% 46%/38% 38% 30% 30%;padding:16px 12px 13px;
+  background:radial-gradient(ellipse at 50% 32%,#9a6428,#7a4a21 72%)}
+#itemBox .cap{font-size:13px;color:#ffe3ae;letter-spacing:2px}
+#itemIcon{height:56px;display:flex;align-items:center;justify-content:center}
+#itemIcon svg{width:56px;height:56px;filter:drop-shadow(0 2px 0 rgba(23,63,58,.45))}
+#banner .bIcon{display:inline-flex;vertical-align:-9px;margin-right:10px}
+#banner .bIcon svg{width:40px;height:40px}
+#itemName{font-size:20px;color:#fff;line-height:1.15;min-height:25px}
+#itemHint{font-family:Nunito;font-size:13px;color:#ffcf4d;min-height:17px}
+#speedBox{right:34px;bottom:138px;text-align:center;width:92px;height:92px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 38%,#fff3d6,#e8d5a8 78%);border-color:#c73e2e}
+#speedBox .big{font-size:27px;color:#c73e2e;line-height:1}
+#speedBox .small{font-size:11px;letter-spacing:2px;color:#7a4a21}
+#scaleStrip{bottom:12px;left:50%;transform:translateX(-50%);background:rgba(23,63,58,.9);color:#fff3d6;
+  border-radius:999px;padding:5px 20px;font-size:13.5px;letter-spacing:1.5px;white-space:nowrap}
+#sysBtns{top:104px;right:14px;display:flex;gap:8px;pointer-events:auto}
+#sysBtns button{width:44px;height:44px;border-radius:50%;border:3px solid #173f3a;cursor:pointer;
+  background:#fff3d6;color:#173f3a;font-family:Fredoka;font-size:17px;box-shadow:0 3px 0 rgba(23,63,58,.4)}
+#sysBtns button:active{transform:translateY(2px)}
+#pauseOverlay{inset:0;z-index:8;display:flex;align-items:center;justify-content:center;
+  background:rgba(23,63,58,.45);pointer-events:auto}
+#pauseOverlay.hidden{display:none}
+.pauseCard{background:#fff3d6;border:4px solid #173f3a;border-radius:22px;padding:26px 40px;
+  display:flex;flex-direction:column;gap:14px;align-items:center;box-shadow:0 8px 0 rgba(23,63,58,.35)}
+.pauseTitle{font-family:Erica;font-size:42px;color:#c73e2e;line-height:1}
+.pauseSub{font-family:Nunito;font-size:16px;color:#7a4a21}
+#posList{left:14px;top:108px;background:linear-gradient(180deg,#2b5a52,#173f3a);
+  border:3px solid #c9a86a;border-radius:4px 16px 4px 16px;padding:8px 12px;transform:rotate(-.8deg);
+  color:#fff3d6;font-size:14px;line-height:1.5;min-width:132px}
+#posList .me{color:#ff8fc7}
+#posList .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;border:1.5px solid #fff3d6;vertical-align:-1px}
+#count{top:34%;left:50%;transform:translate(-50%,-50%);font-family:Erica;font-size:110px;color:#c73e2e;
+  text-shadow:4px 4px 0 #fff3d6,-2px -2px 0 #fff3d6;opacity:0}
+#count.show{opacity:1}
+/* menu + results */
+.screen{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-start;gap:12px;padding:16px 10px;overflow-y:auto;background:linear-gradient(180deg,rgba(174,230,221,.25),rgba(253,240,205,.55))}
+.screen.hidden{display:none}
+.titleCard{display:flex;align-items:center;gap:18px;background:#fff3d6;border:4px solid #173f3a;
+  border-radius:22px;padding:16px 34px 16px 24px;box-shadow:0 8px 0 rgba(23,63,58,.3)}
+.titleCard .kiteMark{width:52px;height:52px;background:linear-gradient(135deg,#e84393 50%,#ffcf4d 50%);
+  transform:rotate(45deg);border:3px solid #173f3a;border-radius:7px;flex:none}
+.titleCard h1{font-family:Erica;font-size:46px;color:#c73e2e;line-height:1}
+.titleCard .sub{font-size:19px;letter-spacing:12px;color:#173f3a}
+.titleCard .tag{font-family:Nunito;font-size:16px;color:#7a4a21}
+.panel{background:rgba(255,243,214,.96);border:3px solid #173f3a;border-radius:18px;padding:14px 20px;
+  max-width:860px;width:min(92vw,860px);box-shadow:0 6px 0 rgba(23,63,58,.3)}
+.panel h2{font-size:19px;letter-spacing:2px;margin-bottom:8px}
+.grid{display:grid;gap:10px}
+.grid.circuits{grid-template-columns:repeat(4,1fr)}
+.grid.kites{grid-template-columns:repeat(4,1fr)}
+.grid.items{grid-template-columns:repeat(6,1fr)}
+.grid.feats{grid-template-columns:repeat(4,1fr);max-height:300px;overflow:auto}
+.card{border:3px solid #173f3a;border-radius:14px;padding:10px;cursor:pointer;background:#fff;
+  font-family:Nunito;font-size:13px;line-height:1.35}
+.card b{font-family:Fredoka;font-size:16px;display:block}
+.card.sel{outline:4px solid #e84393;background:#fff0f7}
+.card .swatch{height:34px;border-radius:8px;margin-bottom:7px;border:2px solid #173f3a}
+.card .stat{display:flex;justify-content:space-between}
+.bar{height:7px;background:#e8dcc0;border-radius:4px;overflow:hidden;margin:2px 0 5px}
+.bar i{display:block;height:100%;background:#e94f3d}
+.btn{pointer-events:auto;cursor:pointer;border:3px solid #173f3a;border-radius:16px;background:#e94f3d;
+  color:#fff;font-family:Fredoka;font-size:24px;padding:12px 44px;box-shadow:0 6px 0 #173f3a}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #173f3a}
+.btn.ghost{background:#fff3d6;color:#173f3a;font-size:17px;padding:9px 26px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.keys{font-family:Nunito;font-size:14.5px;text-align:center;line-height:1.55}
+.keys b{background:#173f3a;color:#fff3d6;border-radius:6px;padding:1px 8px;font-family:Fredoka;font-weight:400}
+table.results{width:100%;border-collapse:collapse;font-size:17px}
+table.results td,table.results th{padding:5px 10px;text-align:left}
+table.results tr.me{background:#ffe3f1}
+.feat{border:2px solid #173f3a;border-radius:10px;padding:7px 9px;font-family:Nunito;font-size:12.5px;background:#fff}
+.feat b{font-family:Fredoka;font-size:13.5px;display:block}
+.feat.locked{opacity:.45}
+.feat .medal{color:#c73e2e}
+@media (max-width:900px){.grid.circuits,.grid.kites{grid-template-columns:repeat(2,1fr)}
+ .grid.items{grid-template-columns:repeat(3,1fr)}.titleCard h1{font-size:32px}#logo{display:none}}
+</style>
+</head>
+<body>
+<div id="gl"></div>
+
+<div class="hud plaque" id="lapBox"><div class="big"><span id="lapTxt">LAP 1/3</span> <b id="posTxt">P8/8</b></div>
+<div class="small" id="timeTxt">0:00.0 · best --</div></div>
+<div class="hud" id="logo"><div class="kiteMark"></div><div><div class="name">DRAGON KITE</div><div class="sub">REGATTA</div></div></div>
+<div class="hud plaque" id="windBox"><div class="big" id="windTxt">WIND: CALM</div><div class="small" id="windNext">next lap: --</div></div>
+<div class="hud" id="posList"></div>
+<div class="hud" id="banner"></div>
+<div class="hud" id="bendToast"></div>
+<div class="hud" id="count"></div>
+<div class="hud" id="mapBox"><canvas id="minimap" width="118" height="92"></canvas><div class="cap" id="mapCap">SUNGAI LENTERA</div></div>
+<div class="hud plaque" id="speedBox"><div class="big" id="speedTxt">0</div><div class="small">KM/H</div></div>
+<div class="hud" id="sysBtns">
+  <button id="pauseBtn" title="Pause (P)">❚❚</button>
+  <button id="muteBtn" title="Mute (M)">♪</button>
+</div>
+<div class="hud hidden" id="pauseOverlay">
+  <div class="pauseCard"><div class="pauseTitle">PAUSED</div>
+  <div class="pauseSub">The river waits for you.</div>
+  <button class="btn" id="resumeBtn">RESUME</button>
+  <button class="btn ghost" id="quitBtn">QUIT TO MENU</button></div>
+</div>
+<div class="hud" id="scaleStrip">4 RIVER CIRCUITS · 8 DRAGON RACERS · 48 NAMED BENDS · 6 FESTIVAL ITEMS · 32 FEATS</div>
+<div class="hud plaque" id="itemBox"><div class="cap">ITEM BAG [E]</div><div id="itemIcon"></div><div id="itemName">—</div><div id="itemHint">grab a lantern</div></div>
+
+<div class="screen" id="menu">
+  <div class="titleCard"><div class="kiteMark"></div><div>
+    <h1>DRAGON KITE</h1><div class="sub">REGATTA</div>
+    <div class="tag">Cut their kite string. Steal their boost. 4 river circuits · 8 dragon racers · 6 festival items · 32 feats</div>
+  </div></div>
+  <div class="panel"><h2>1 · CHOOSE YOUR RIVER CIRCUIT</h2><div class="grid circuits" id="circuitGrid"></div></div>
+  <div class="panel"><h2>2 · CHOOSE YOUR KITE</h2><div class="grid kites" id="kiteGrid"></div></div>
+  <div class="row">
+    <button class="btn" id="startBtn">START RACE</button>
+    <button class="btn ghost" id="cupBtn">FESTIVAL CUP (4 RACES)</button>
+    <button class="btn ghost" id="featsBtn">FEATS 0/32</button>
+  </div>
+  <div class="keys"><b>W</b>/<b>↑</b> paddle &nbsp;<b>A</b><b>D</b> steer &nbsp;<b>SPACE</b> drift (release = boost)
+  &nbsp;<b>E</b> use item &nbsp;<b>R</b> reset &nbsp;<b>P</b> pause &nbsp;<b>M</b> mute<br>
+  Line up beside a rival and fire the <b>KITE CUTTER</b> — their kite flies off, their boost becomes yours.</div>
+</div>
+
+<div class="screen hidden" id="featsScreen">
+  <div class="panel"><h2 id="featsTitle">FEATS</h2><div class="grid feats" id="featsGrid"></div></div>
+  <button class="btn ghost" id="featsBack">BACK</button>
+</div>
+
+<div class="screen hidden" id="results">
+  <div class="titleCard"><div class="kiteMark"></div><div>
+    <h1 id="resTitle">FINISH!</h1><div class="tag" id="resTag"></div>
+  </div></div>
+  <div class="panel"><table class="results" id="resTable"></table>
+  <div class="keys" id="resFeats" style="margin-top:8px"></div></div>
+  <div class="row"><button class="btn" id="againBtn">RACE AGAIN</button>
+  <button class="btn ghost" id="menuBtn">MENU</button></div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="src/data.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/world.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
