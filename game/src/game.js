@@ -166,7 +166,11 @@ function updateHUD() {
   $('windNext').textContent = next == null
     ? 'final lap — hold your string!'
     : `next lap: ${windName(next)}${next ? ` · ${next > 0 ? 'right' : 'left'} lane +boost` : ''}`;
-  $('speedTxt').textContent = Math.round(me.speed * 2.6);
+  const kmh = me.speed * 2.6;
+  $('speedTxt').textContent = Math.round(kmh);
+  $('needle').style.transform = `rotate(${-120 + clamp(kmh, 0, 120) * 2}deg)`;
+  $('gearTxt').textContent = kmh < 18 ? 1 : kmh < 38 ? 2 : kmh < 58 ? 3 : kmh < 80 ? 4 : 5;
+  $('brakeLamp').classList.toggle('on', !!(keys.KeyS || keys.ArrowDown));
   const item = ITEMS.find(i => i.id === me.item);
   $('itemIcon').innerHTML = item ? ITEM_ICONS[item.id] : '';
   $('itemName').textContent = item ? item.name : 'bag empty';
@@ -494,7 +498,7 @@ function updateRacer(r, dt) {
     r.yaw = lerp(r.yaw, steer * (r.drifting ? 0.5 : 0.3), 1 - Math.pow(0.001, dt));
     if (up) r.speed += (r.boostT > 0 ? 17 : 12.5) * dt;
     else r.speed -= 4.5 * dt;
-    if (down) r.speed -= 20 * dt;
+    if (down) r.speed -= 32 * dt; // brake: firm, gear drops with speed
   } else if (!r.isPlayer && state === 'racing') {
     r.aiLatT -= dt;
     if (r.aiLatT <= 0) {

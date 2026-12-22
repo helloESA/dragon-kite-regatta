@@ -42,6 +42,7 @@ network request.
 
 - **W / ↑** — paddle (hold on GO for the drum start boost)
 - **A D / ← →** — steer
+- **S / ↓** — brake (gear drops with speed)
 - **Space / Shift** — drift through a corner, release for boost
 - **E** — use item (the Kite Cutter needs a rival ahead in range)
 - **R** — reset to the river · **P** — pause · **M** — mute
