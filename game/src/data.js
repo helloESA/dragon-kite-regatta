@@ -164,6 +164,15 @@ const FEATS = [
 const ITEM_ROWS_U = [0.16, 0.40, 0.64, 0.96];
 const SHORTCUT_U = [0.53, 0.66];
 // boost pads on the water: gold drum pads, drive over to surge
+// track hazards, CTR-style disturbers in festival dress: exploding drum
+// barrels (spin once), whirlpools (drag you sideways), and river crocs
+// that swim across the racing line on a timer
+const TRAPS = [
+  { type: 'barrel', u: 0.21, lat: 0 }, { type: 'barrel', u: 0.58, lat: -3 },
+  { type: 'barrel', u: 0.83, lat: 3 }, { type: 'barrel', u: 0.955, lat: -4.6 },
+  { type: 'whirlpool', u: 0.34, lat: 2.6 }, { type: 'whirlpool', u: 0.68, lat: -2.6 },
+  { type: 'croc', u: 0.45, lat: 0 }, { type: 'croc', u: 0.975, lat: 0 },
+];
 const BOOST_PADS = [
   { u: 0.08, lat: -3.4 }, { u: 0.28, lat: 3.4 }, { u: 0.47, lat: 0 },
   { u: 0.72, lat: -3.4 }, { u: 0.88, lat: 3.4 }, { u: 0.948, lat: 3.2 },

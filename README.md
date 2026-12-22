@@ -24,6 +24,7 @@ every lap, and the forecast board tells you which lane it will favour next.
   Ink Splash, Anchor Drop (comeback-weighted for trailing racers)
 - **4 kites** with speed/grip/toughness trade-offs, drift boost in two tiers,
   a golden-buoy canal shortcut, per-lap wind with next-lap forecast
+- **Track hazards**: exploding drum barrels, whirlpools that drag you sideways, and river crocs swimming across the racing line
 - **Festival Cup** over four races, **32 feats**, procedural gamelan
   ensemble (kendang, saron, suling, gong) plus string-snap and boost audio —
   no audio files; items show their shape in a lantern item bag

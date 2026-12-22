@@ -581,6 +581,27 @@ function updateRacer(r, dt) {
       }
     }
   }
+  // track hazards: barrels and crocs spin you once, whirlpools drag
+  r.trapCd = Math.max(0, (r.trapCd || 0) - dt);
+  if (!r.finished && r.spinT <= 0 && world.traps) {
+    for (const trap of world.traps) {
+      const trapDist = (r.lap - 1) * world.length + trap.u * world.length;
+      if (trap.type === 'whirlpool') {
+        if (Math.abs(r.dist - trapDist) < 7 && Math.abs(r.lat - trap.lat) < 3.4) {
+          r.latVel += Math.sign(trap.lat - r.lat || 1) * 13 * dt;
+          r.speed = Math.max(r.speed - 9 * dt, 9);
+          if (r.isPlayer && r.trapCd <= 0) { showBanner('WHIRLPOOL!', 0.8); r.trapCd = 2.5; }
+        }
+      } else if (trap.cd <= 0 && prevDist < trapDist && r.dist >= trapDist &&
+                 Math.abs(r.lat - trap.curLat) < 2.3) {
+        if (trap.type === 'barrel') { trap.cd = 9; trap.mesh.visible = false; }
+        if (hitRacer(r, null, 'trap') && r.isPlayer) {
+          sfx.spin();
+          showBanner(trap.type === 'barrel' ? 'DRUM BARREL BOOM!' : 'CROC GOT YOU!', 1.4);
+        }
+      }
+    }
+  }
   // anchor traps
   for (const a of anchors) {
     if (a.owner !== r && prevDist < a.dist && r.dist >= a.dist && Math.abs(r.lat - a.lat) < 2) {
@@ -802,6 +823,22 @@ function frame(now) {
       l.position.y = l.userData.baseY + Math.sin(t * 2.6 + l.userData.phase) * 0.28;
       l.rotation.y = t * 1.8 + l.userData.phase;
       if (!l.visible && me.lap > l.userData.takenLap) l.visible = true;
+    }
+    for (const trap of world.traps || []) {
+      trap.cd = Math.max(0, trap.cd - dt);
+      if (trap.type === 'barrel') {
+        trap.mesh.visible = trap.cd <= 0;
+        trap.mesh.position.y = world.at(trap.u, trap.lat).pos.y + Math.sin(t * 2.2 + trap.phase) * 0.14;
+        trap.mesh.rotation.y += dt * 0.7;
+      } else if (trap.type === 'whirlpool') {
+        trap.mesh.rotation.y -= dt * 2.6;
+      } else {
+        trap.curLat = Math.sin(t * 0.42 + trap.phase) * 5.4;
+        const a = world.at(trap.u, trap.curLat);
+        trap.mesh.position.copy(a.pos);
+        trap.mesh.position.y += Math.sin(t * 2.8 + trap.phase) * 0.1;
+        trap.mesh.rotation.y = a.heading + (Math.cos(t * 0.42 + trap.phase) > 0 ? Math.PI / 2 : -Math.PI / 2);
+      }
     }
     for (const a of anchors) {
       a.life -= dt;

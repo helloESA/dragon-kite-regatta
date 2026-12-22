@@ -314,8 +314,62 @@ function buildCircuit(scene, circuit) {
     group.add(g); boostPads.push(g);
   }
 
+  // track hazards: drum barrels, whirlpools, swimming crocs
+  const traps = [];
+  for (const trap of TRAPS) {
+    const a = at(trap.u, trap.lat, 0);
+    const g = new THREE.Group();
+    if (trap.type === 'barrel') {
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.3, 2.1, 14),
+        new THREE.MeshLambertMaterial({ color: 0xc73e2e }));
+      body.position.y = 1.0; body.castShadow = true; g.add(body);
+      for (const y of [0.45, 1.55]) {
+        const band = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.13, 8, 20),
+          new THREE.MeshLambertMaterial({ color: 0xffcf4d, emissive: 0xcc8f1a, emissiveIntensity: 0.5 }));
+        band.rotation.x = Math.PI / 2; band.position.y = y; g.add(band);
+      }
+      const fuse = new THREE.Mesh(new THREE.SphereGeometry(0.34, 10, 8),
+        new THREE.MeshLambertMaterial({ color: 0xffcf4d, emissive: 0xffb52e, emissiveIntensity: 0.9 }));
+      fuse.position.y = 2.3; g.add(fuse);
+    } else if (trap.type === 'whirlpool') {
+      for (let i = 0; i < 3; i++) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(1.1 + i * 1.05, 0.17, 8, 30),
+          new THREE.MeshLambertMaterial({ color: i % 2 ? 0xfff3d6 : 0x1b7f8e, transparent: true, opacity: 0.85 }));
+        ring.rotation.x = Math.PI / 2; ring.position.y = 0.12 + i * 0.05; g.add(ring);
+      }
+      const eye = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.25, 0.5, 14),
+        new THREE.MeshLambertMaterial({ color: 0x173f3a }));
+      eye.position.y = 0.1; g.add(eye);
+    } else { // croc: green body, snout, tail, eyes above water
+      const green = new THREE.MeshLambertMaterial({ color: 0x3f7a3a });
+      const body = new THREE.Mesh(new THREE.SphereGeometry(1.5, 14, 10), green);
+      body.scale.set(1.9, 0.42, 0.85); body.position.y = 0.32; body.castShadow = true; g.add(body);
+      const snout = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.42, 0.95), green);
+      snout.position.set(3.1, 0.3, 0); g.add(snout);
+      for (const dz of [-0.42, 0.42]) {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8),
+          new THREE.MeshLambertMaterial({ color: 0xfff3d6 }));
+        eye.position.set(2.25, 0.82, dz); g.add(eye);
+        const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 6),
+          new THREE.MeshBasicMaterial({ color: 0x173f3a }));
+        pupil.position.set(2.38, 0.9, dz); g.add(pupil);
+      }
+      const tail = new THREE.Mesh(new THREE.ConeGeometry(0.62, 3.0, 10), green);
+      tail.rotation.z = Math.PI / 2; tail.position.set(-3.6, 0.3, 0); g.add(tail);
+      for (let i = 0; i < 5; i++) {
+        const spike = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.55, 6),
+          new THREE.MeshLambertMaterial({ color: 0x2c5a2a }));
+        spike.position.set(-1.6 + i * 0.85, 0.92, 0); g.add(spike);
+      }
+    }
+    g.position.copy(a.pos);
+    g.rotation.y = a.heading;
+    group.add(g);
+    traps.push({ ...trap, mesh: g, phase: trap.u * 40, cd: 0, curLat: trap.lat });
+  }
+
   scene.add(group);
-  return { group, curve, length, at, itemLanterns, boostPads };
+  return { group, curve, length, at, itemLanterns, boostPads, traps };
 }
 
 // One dragon-kart: kart body + wheels (variant B), dragon head/tail,
