@@ -103,7 +103,7 @@ function placeAll(t) {
   for (const r of racers) {
     const { pos, heading } = racerPose(r);
     const bob = Math.sin(t * 7 + r.dist * 0.12) * 0.07 * clamp(r.speed / 20, 0, 1);
-    r.view.kart.position.set(pos.x, 0.12 + bob, pos.z);
+    r.view.kart.position.set(pos.x, pos.y + 0.12 + bob, pos.z);
     let yaw = heading + r.yaw;
     if (r.spinT > 0) yaw += (1.25 - r.spinT) * Math.PI * 2 / 1.25;
     r.view.kart.rotation.set(0, yaw, clamp(-r.latVel * 0.012, -0.22, 0.22));
@@ -121,11 +121,11 @@ function placeAll(t) {
       const kp = pos.clone()
         .addScaledVector(back, -6 - r.speed * 0.04)
         .addScaledVector(side, Math.sin(t * 1.3 + r.def.name.length) * 1.6 + wind * 3.2 + (racers.indexOf(r) - 3.5) * 1.1);
-      kp.y = (r.isPlayer ? 8.7 : 10.2) + Math.sin(t * 1.7 + r.dist * 0.05) * 0.8;
+      kp.y = pos.y + (r.isPlayer ? 8.7 : 10.2) + Math.sin(t * 1.7 + r.dist * 0.05) * 0.8;
       if (r.view.kite.position.lengthSq() < 1) r.view.kite.position.copy(kp);
       else r.view.kite.position.lerp(kp, 0.22);
       r.view.kite.rotation.set(-0.32, heading + Math.PI, Math.sin(t * 1.9) * 0.16 + wind * 0.2);
-      const a = new THREE.Vector3(pos.x, 2.9, pos.z);
+      const a = new THREE.Vector3(pos.x, pos.y + 2.9, pos.z);
       const b = r.view.kite.position.clone(); b.y -= 2.4;
       const mid = a.clone().add(b).multiplyScalar(0.5);
       r.view.string.position.copy(mid);
@@ -834,7 +834,7 @@ function frame(now) {
     const me = racers[0];
     const { pos, heading } = racerPose(me);
     const back = new THREE.Vector3(Math.sin(heading), 0, Math.cos(heading));
-    const want = pos.clone().addScaledVector(back, -11).add(new THREE.Vector3(0, 5.4, 0));
+    const want = pos.clone().addScaledVector(back, -12.5).add(new THREE.Vector3(0, 6.1, 0));
     camPos.lerp(want, 1 - Math.pow(0.0001, dt));
     camera.position.copy(camPos);
     const look = pos.clone().addScaledVector(back, 15).add(new THREE.Vector3(0, 2.0, 0));

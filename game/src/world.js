@@ -12,6 +12,8 @@ function canvasTexture(w, h, draw) {
   return t;
 }
 
+// gentle elevation so the river rises and dips (AURA polish note)
+const elevAt = (u) => Math.sin(u * Math.PI * 6) * 1.05 + Math.sin(u * Math.PI * 2 + 1.1) * 0.65;
 function ribbon(curve, halfWidth, y, material, segments = 260, vRepeat = 48) {
   const pos = [], uv = [], idx = [];
   const p = new THREE.Vector3(), tan = new THREE.Vector3();
@@ -19,8 +21,9 @@ function ribbon(curve, halfWidth, y, material, segments = 260, vRepeat = 48) {
     const u = i / segments;
     curve.getPointAt(u, p); curve.getTangentAt(u, tan);
     const nx = -tan.z, nz = tan.x;
-    pos.push(p.x + nx * halfWidth, y, p.z + nz * halfWidth,
-             p.x - nx * halfWidth, y, p.z - nz * halfWidth);
+    const ey = y + elevAt(u);
+    pos.push(p.x + nx * halfWidth, ey, p.z + nz * halfWidth,
+             p.x - nx * halfWidth, ey, p.z - nz * halfWidth);
     uv.push(0, u * vRepeat, 1, u * vRepeat);
     if (i < segments) {
       const a = i * 2;
@@ -89,7 +92,7 @@ function buildCircuit(scene, circuit) {
     curve.getPointAt(((u % 1) + 1) % 1, p);
     curve.getTangentAt(((u % 1) + 1) % 1, tan);
     return {
-      pos: new THREE.Vector3(p.x - tan.z * lateral, y, p.z + tan.x * lateral),
+      pos: new THREE.Vector3(p.x - tan.z * lateral, y + elevAt(((u % 1) + 1) % 1), p.z + tan.x * lateral),
       heading: Math.atan2(tan.x, tan.z),
       tan: tan.clone(),
     };
@@ -100,8 +103,8 @@ function buildCircuit(scene, circuit) {
   const buoyRed = new THREE.MeshLambertMaterial({ color: 0xe94f3d });
   const buoyWhite = new THREE.MeshLambertMaterial({ color: 0xfff3d6 });
   const buoyGold = new THREE.MeshLambertMaterial({ color: 0xffcf4d });
-  for (let i = 0; i < 72; i++) {
-    const u = i / 72;
+  for (let i = 0; i < 52; i++) {
+    const u = i / 52;
     for (const side of [-1, 1]) {
       const inShortcut = side > 0 && u > SHORTCUT_U[0] && u < SHORTCUT_U[1];
       const b = new THREE.Mesh(buoyGeo, inShortcut ? buoyGold : (i % 2 ? buoyRed : buoyWhite));
@@ -434,8 +437,8 @@ function makeKart(racer) {
   }
 
   const string = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.045, 0.045, 1, 5),
-    new THREE.MeshBasicMaterial({ color: 0x173f3a }));
+    new THREE.CylinderGeometry(0.03, 0.03, 1, 5),
+    new THREE.MeshBasicMaterial({ color: 0x173f3a, transparent: true, opacity: 0.5 }));
 
   // shield ring (hidden until Lantern Shield)
   const shield = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.16, 10, 36),
