@@ -611,9 +611,22 @@ function kartCollisions() {
 
 // ---------- menu ----------
 function buildMenu() {
+  const hex = n => '#' + n.toString(16).padStart(6, '0');
+  const trackMap = (c) => {
+    const xs = c.points.map(p => p[0]), zs = c.points.map(p => p[1]);
+    const minX = Math.min(...xs), maxX = Math.max(...xs);
+    const minZ = Math.min(...zs), maxZ = Math.max(...zs);
+    const pts = c.points.map(([x, z]) =>
+      `${(6 + (x - minX) / (maxX - minX) * 88).toFixed(1)},${(5 + (z - minZ) / (maxZ - minZ) * 44).toFixed(1)}`).join(' ');
+    return `<svg viewBox="0 0 100 54" class="trackMap" aria-label="${c.name} circuit map">
+      <polygon points="${pts}" fill="none" stroke="${hex(c.bank)}" stroke-width="7" stroke-linejoin="round"/>
+      <polygon points="${pts}" fill="none" stroke="${hex(c.water)}" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="${pts.split(' ')[0].split(',')[0]}" cy="${pts.split(' ')[0].split(',')[1]}" r="3" fill="#fff3d6" stroke="#c73e2e" stroke-width="1.6"/>
+    </svg>`;
+  };
   $('circuitGrid').innerHTML = CIRCUITS.map((c, i) => `
     <div class="card ${i === circuitIdx ? 'sel' : ''}" data-circuit="${i}">
-      <div class="swatch" style="background:linear-gradient(135deg,#${c.water.toString(16).padStart(6,'0')} 55%,#${c.bank.toString(16).padStart(6,'0')})"></div>
+      <div class="stagePreview" style="background:linear-gradient(180deg,${hex(c.sky)} 0 52%,${hex(c.ground)} 52% 100%)">${trackMap(c)}</div>
       <b>${c.name}</b>${c.sub}<br>12 named bends · 3 laps
     </div>`).join('');
   $('kiteGrid').innerHTML = KITES.map((k, i) => `

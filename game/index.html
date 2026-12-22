@@ -81,20 +81,25 @@ canvas{display:block}
 #count.show{opacity:1}
 /* menu + results */
 .screen{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;
-  justify-content:flex-start;gap:12px;padding:16px 10px;overflow-y:auto;background:linear-gradient(180deg,rgba(174,230,221,.25),rgba(253,240,205,.55))}
+  justify-content:flex-start;gap:8px;padding:10px;overflow-y:auto;background:linear-gradient(180deg,rgba(174,230,221,.25),rgba(253,240,205,.55))}
 .screen.hidden{display:none}
 .titleCard{display:flex;align-items:center;gap:18px;background:#fff3d6;border:4px solid #173f3a;
-  border-radius:22px;padding:16px 34px 16px 24px;box-shadow:0 8px 0 rgba(23,63,58,.3)}
+  border-radius:22px;padding:9px 30px 9px 20px;box-shadow:0 8px 0 rgba(23,63,58,.3)}
 .titleCard .kiteMark{width:52px;height:52px;background:linear-gradient(135deg,#e84393 50%,#ffcf4d 50%);
   transform:rotate(45deg);border:3px solid #173f3a;border-radius:7px;flex:none}
-.titleCard h1{font-family:Erica;font-size:46px;color:#c73e2e;line-height:1}
+.titleCard h1{font-family:Erica;font-size:38px;color:#c73e2e;line-height:1}
 .titleCard .sub{font-size:19px;letter-spacing:12px;color:#173f3a}
 .titleCard .tag{font-family:Nunito;font-size:16px;color:#7a4a21}
-.panel{background:rgba(255,243,214,.96);border:3px solid #173f3a;border-radius:18px;padding:14px 20px;
+.panel{background:rgba(255,243,214,.96);border:3px solid #173f3a;border-radius:18px;padding:9px 16px;
   max-width:860px;width:min(92vw,860px);box-shadow:0 6px 0 rgba(23,63,58,.3)}
-.panel h2{font-size:19px;letter-spacing:2px;margin-bottom:8px}
+.panel h2{font-size:17px;letter-spacing:2px;margin-bottom:5px}
 .grid{display:grid;gap:10px}
-.grid.circuits{grid-template-columns:repeat(4,1fr)}
+.grid.circuits{grid-template-columns:repeat(6,1fr)}
+.grid.circuits .card{padding:7px;font-size:13px;line-height:1.25}
+.grid.circuits .swatch{height:20px;margin-bottom:4px}
+.stagePreview{border:2px solid #173f3a;border-radius:8px;margin-bottom:4px;overflow:hidden;line-height:0}
+.trackMap{width:100%;height:44px;display:block}
+.grid.circuits .card b{font-size:15px}
 .grid.kites{grid-template-columns:repeat(4,1fr)}
 .grid.items{grid-template-columns:repeat(6,1fr)}
 .grid.feats{grid-template-columns:repeat(4,1fr);max-height:300px;overflow:auto}
@@ -147,13 +152,13 @@ table.results tr.me{background:#ffe3f1}
   <button class="btn" id="resumeBtn">RESUME</button>
   <button class="btn ghost" id="quitBtn">QUIT TO MENU</button></div>
 </div>
-<div class="hud" id="scaleStrip">4 RIVER CIRCUITS · 8 DRAGON RACERS · 48 NAMED BENDS · 6 FESTIVAL ITEMS · 32 FEATS</div>
+<div class="hud" id="scaleStrip">12 RIVER CIRCUITS · 8 DRAGON RACERS · 144 NAMED BENDS · 6 FESTIVAL ITEMS · 32 FEATS</div>
 <div class="hud plaque" id="itemBox"><div class="cap">ITEM BAG [E]</div><div id="itemIcon"></div><div id="itemName">—</div><div id="itemHint">grab a lantern</div></div>
 
 <div class="screen" id="menu">
   <div class="titleCard"><div class="kiteMark"></div><div>
     <h1>DRAGON KITE</h1><div class="sub">REGATTA</div>
-    <div class="tag">Cut their kite string. Steal their boost. 4 river circuits · 8 dragon racers · 6 festival items · 32 feats</div>
+    <div class="tag">Cut their kite string. Steal their boost. 12 river circuits · 8 dragon racers · 144 named bends · 6 festival items · 32 feats</div>
   </div></div>
   <div class="panel"><h2>1 · CHOOSE YOUR RIVER CIRCUIT</h2><div class="grid circuits" id="circuitGrid"></div></div>
   <div class="panel"><h2>2 · CHOOSE YOUR KITE</h2><div class="grid kites" id="kiteGrid"></div></div>

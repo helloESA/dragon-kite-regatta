@@ -14,8 +14,8 @@ behind a rival, and fire the **Kite Cutter**: their string snaps, their kite
 flies off, they spin once — and their boost becomes yours. The wind changes
 every lap, and the forecast board tells you which lane it will favour next.
 
-- **4 river circuits** — Sungai Lentera, Kanal Bambu, Muara Naga, Danau
-  Kembang — with **48 named bends** signed on the banks
+- **12 river circuits** — Sungai Lentera, Kanal Bambu, Muara Naga, Danau
+  Kembang — with **144 named bends** signed on the banks
 - **8 dragon racers** with names, colours and temperaments
 - **6 festival items**: Kite Cutter, Wind Gust, Lantern Shield, Drum Surge,
   Ink Splash, Anchor Drop (comeback-weighted for trailing racers)

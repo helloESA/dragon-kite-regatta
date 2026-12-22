@@ -1,4 +1,4 @@
-// Dragon Kite Regatta — data: 4 circuits, 48 named bends, 8 racers,
+// Dragon Kite Regatta — data: 12 circuits, 144 named bends, 8 racers,
 // 6 festival items, 4 kites, 32 feats. Everything scale-claimed lives here.
 'use strict';
 
@@ -30,6 +30,62 @@ const CIRCUITS = [
     biome: 'blossom dawn', ground: 0xa8d8a0, hill: 0x8ab8a8, leaf: [0xe88bb0,0xf2b8d0,0x57a773], sun: 0xffe3ec, sunPos: [120,80,-40],
     points: [[0,-146],[76,-120],[58,-58],[112,-22],[84,44],[126,96],[52,140],[-16,104],[-70,142],[-126,92],[-88,30],[-130,-34],[-78,-96],[-34,-128]],
     bends: ['Gerbang Kembang','Tikungan Kelopak','Belokan Teratai','Sikut Lebah','Lengkung Pelangi','Pusaran Bunga','Jembatan Kembang Api','Belokan Pengantin','Tikungan Hujan Kelopak','Sikut Danau Tenang','Lengkung Bulan','Garis Kembang'],
+  },
+  {
+    id: 'pasar', name: 'Pasar Apung', sub: 'Floating Market · golden dawn',
+    sky: 0xffe3a3, fog: 0xffe9c4, water: 0x2a8a7a, bank: 0x8a6a3a, accent: 0xe94f3d,
+    biome: 'market dawn', ground: 0xc2a86a, hill: 0x9a8a5a, leaf: [0x8a6a3a,0xc27a3a,0x57a773], sun: 0xfff0c0, sunPos: [150,70,30],
+    points: [[0,-132],[64,-120],[110,-70],[84,-14],[124,40],[78,92],[20,124],[-48,108],[-104,66],[-88,4],[-122,-52],[-60,-112]],
+    bends: ['Gerbang Pasar','Tikungan Perahu Sayur','Sikut Tawar-Menawar','Belokan Buah Naga','Jembatan Timbangan','Pusaran Kopi','Lengkung Rempah','Muara Dagang','Tikungan Keranjang','Sikut Penjaga Pasar','Belokan Subuh','Garis Pasar Apung'],
+  },
+  {
+    id: 'bakau', name: 'Hutan Bakau', sub: 'Mangrove Maze · dusk teal',
+    sky: 0x7ab8a8, fog: 0x9ac8b8, water: 0x0e5a5e, bank: 0x2e5a44, accent: 0xffcf4d,
+    biome: 'mangrove dusk', ground: 0x3a7a5a, hill: 0x2a5a44, leaf: [0x1e4a34,0x2e6b4a,0x6aa87a], sun: 0xd8f0d0, sunPos: [-60,110,-80],
+    points: [[0,-146],[52,-104],[96,-118],[88,-52],[132,-8],[92,44],[118,102],[44,124],[-6,84],[-62,122],[-118,74],[-84,10],[-124,-44],[-70,-96],[-30,-128]],
+    bends: ['Mulut Bakau','Sikut Akar','Belokan Kepiting','Tikungan Lumpur','Jembatan Akar','Pusaran Pasang','Lengkung Kunang','Sikut Burung Bangau','Belokan Senja Hijau','Tikungan Jaring','Lorong Bakau','Gerbang Hutan'],
+  },
+  {
+    id: 'tanjung', name: 'Tanjung Ombak', sub: 'Wave Cape · sea turquoise',
+    sky: 0xbfeef2, fog: 0xd8f4f2, water: 0x1493b8, bank: 0xe0d0a0, accent: 0x2f7fd0,
+    biome: 'sea cape', ground: 0xd8c898, hill: 0x7ab8a8, leaf: [0x2f8f57,0xe8d8a0,0x57b8a8], sun: 0xffffff, sunPos: [80,160,90],
+    points: [[0,-162],[88,-138],[150,-72],[118,0],[158,72],[92,140],[4,152],[-84,128],[-146,62],[-116,-16],[-152,-88],[-76,-146]],
+    bends: ['Gerbang Tanjung','Tikungan Ombak Putih','Belokan Karang','Sikut Mercusuar','Lengkung Pasir','Pusaran Arus','Jembatan Nelayan','Belokan Angin Laut','Tikungan Perahu Layar','Sikut Bui Merah','Lengkung Horizon','Garis Tanjung'],
+  },
+  {
+    id: 'teh', name: 'Kebun Teh', sub: 'Tea Hills · misty morning',
+    sky: 0xd8ecd8, fog: 0xe4f2e0, water: 0x3a9a8a, bank: 0x4a8a4a, accent: 0xe88bb0,
+    biome: 'tea mist', ground: 0x7ab87a, hill: 0x5a9a6a, leaf: [0x3a7a4a,0x7ac47f,0xe8b8c8], sun: 0xfff6dd, sunPos: [30,140,-60],
+    points: [[0,-138],[70,-126],[52,-66],[104,-34],[76,22],[120,74],[58,122],[0,92],[-52,128],[-108,82],[-76,20],[-120,-30],[-84,-88],[-38,-118]],
+    bends: ['Gerbang Kebun','Tikungan Pucuk Teh','Belokan Kabut','Sikut Pemetik','Jembatan Bambu Muda','Pusaran Embun','Lengkung Terasering','Muara Kecil Teh','Tikungan Keranjang Teh','Sikut Penjaga Kebun','Belokan Pagi','Garis Kebun Teh'],
+  },
+  {
+    id: 'kotatua', name: 'Kanal Kota Tua', sub: 'Old Town Canal · violet dusk',
+    sky: 0xc8a8e0, fog: 0xdcc4ec, water: 0x3a5a8a, bank: 0x6a5a7a, accent: 0xffcf4d,
+    biome: 'old town dusk', ground: 0x8a7a9a, hill: 0x6a5a8a, leaf: [0x4a5a6a,0x7a6a9a,0xe8a13a], sun: 0xffe0b8, sunPos: [-120,60,40],
+    points: [[0,-128],[62,-116],[104,-64],[80,-8],[118,44],[72,94],[14,122],[-50,104],[-102,60],[-84,-2],[-116,-54],[-56,-108]],
+    bends: ['Gerbang Kota Tua','Tikungan Gudang Tua','Sikut Jembatan Angkat','Belokan Museum','Jembatan Merah Bata','Pusaran Kanal','Lengkung Lentera Gas','Muara Pelabuhan Tua','Tikungan Sepeda Ontel','Sikut Penjaga Kanal','Belokan Senja Ungu','Garis Kota Tua'],
+  },
+  {
+    id: 'kawah', name: 'Kawah Belerang', sub: 'Sulfur Crater · yellow steam',
+    sky: 0xf2e3a0, fog: 0xf6ecc0, water: 0x7ab84a, bank: 0xb8a84a, accent: 0xe86a2a,
+    biome: 'sulfur steam', ground: 0xc8b86a, hill: 0xa89a5a, leaf: [0x8a9a4a,0xd8c86a,0xe86a2a], sun: 0xfff6c8, sunPos: [60,150,-30],
+    points: [[0,-142],[66,-110],[48,-54],[102,-24],[74,32],[122,84],[52,130],[-14,96],[-68,134],[-122,84],[-88,22],[-128,-36],[-76,-92],[-32,-124]],
+    bends: ['Gerbang Kawah','Tikungan Asap Kuning','Belokan Belerang','Sikut Penambang','Jembatan Uap','Pusaran Kawah','Lengkung Panas Bumi','Muara Asam','Tikungan Keranjang Belerang','Sikut Penjaga Kawah','Belokan Kabut Kuning','Garis Kawah'],
+  },
+  {
+    id: 'pasirhitam', name: 'Pantai Pasir Hitam', sub: 'Black Sand Beach · slate sea',
+    sky: 0xa8c8d8, fog: 0xc4dce8, water: 0x1a6a8a, bank: 0x3a3f44, accent: 0xe84393,
+    biome: 'black sand', ground: 0x5a6068, hill: 0x4a5a5e, leaf: [0x2e6b4a,0x57a773,0xe88bb0], sun: 0xfff1cf, sunPos: [110,120,70],
+    points: [[0,-156],[84,-132],[146,-66],[112,4],[152,74],[88,138],[0,148],[-82,124],[-142,56],[-110,-18],[-146,-84],[-72,-140]],
+    bends: ['Gerbang Pasir Hitam','Tikungan Ombak Gelap','Belokan Batu Karang','Sikut Mercusuar Kecil','Lengkung Pasir Basah','Pusaran Arus Selatan','Jembatan Dermaga','Belokan Nelayan Pagi','Tikungan Perahu Cadik','Sikut Bui Hitam','Lengkung Horizon Kelabu','Garis Pasir Hitam'],
+  },
+  {
+    id: 'terjun', name: 'Air Terjun Pelangi', sub: 'Rainbow Falls · mist spray',
+    sky: 0xc4ecf2, fog: 0xe0f4f2, water: 0x2ab8a8, bank: 0x3f9e6e, accent: 0x7b4fd0,
+    biome: 'rainbow mist', ground: 0x8fce8f, hill: 0x5aa87a, leaf: [0x2f8f57,0xe84393,0xffcf4d], sun: 0xffffff, sunPos: [-80,140,80],
+    points: [[0,-148],[58,-120],[102,-124],[94,-58],[138,-12],[96,42],[124,100],[48,128],[-4,88],[-60,126],[-116,76],[-82,12],[-122,-46],[-68,-98],[-28,-130]],
+    bends: ['Gerbang Terjun','Tikungan Kabut Air','Belokan Pelangi','Sikut Batu Licin','Jembatan Tali','Pusaran Kolam','Lengkung Percikan','Muara Jernih','Tikungan Daun Lebar','Sikut Penjaga Terjun','Belokan Embun Pagi','Garis Pelangi'],
   },
 ];
 
@@ -90,7 +146,7 @@ const FEATS = [
   ['ink-master','Ink Master','Splash 2 racers with one ink'],
   ['start-boost','Drum Start','Nail the start boost'],
   ['lap-record','Lap Record','Set a lap under 32 seconds'],
-  ['all-circuits','Four Rivers','Race every circuit'],
+  ['all-circuits','Twelve Rivers','Race every circuit'],
   ['all-kites','Kite Collector','Race with every kite'],
   ['bend-reader','Bend Reader','Pass 12 named bends in a race'],
   ['close-call','Close Call','Survive a cutter with Benteng Guard'],
