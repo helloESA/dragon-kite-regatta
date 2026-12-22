@@ -15,14 +15,18 @@ flies off, they spin once — and their boost becomes yours. The wind changes
 every lap, and the forecast board tells you which lane it will favour next.
 
 - **12 river circuits** — Sungai Lentera, Kanal Bambu, Muara Naga, Danau
-  Kembang — with **144 named bends** signed on the banks
+  Kembang, Pasar Apung, Hutan Bakau, Tanjung Ombak, Kebun Teh, Kanal Kota
+  Tua, Kawah Belerang, Pantai Pasir Hitam, Air Terjun Pelangi — each its own
+  biome with a stage preview and track map, **144 named bends** signed on
+  the banks, and golden drum boost pads on the racing line
 - **8 dragon racers** with names, colours and temperaments
 - **6 festival items**: Kite Cutter, Wind Gust, Lantern Shield, Drum Surge,
   Ink Splash, Anchor Drop (comeback-weighted for trailing racers)
 - **4 kites** with speed/grip/toughness trade-offs, drift boost in two tiers,
   a golden-buoy canal shortcut, per-lap wind with next-lap forecast
-- **Festival Cup** over all four circuits, **32 feats**, procedural drum,
-  string-snap and boost audio — no audio files
+- **Festival Cup** over four races, **32 feats**, procedural gamelan
+  ensemble (kendang, saron, suling, gong) plus string-snap and boost audio —
+  no audio files; items show their shape in a lantern item bag
 
 ## Play it
 
