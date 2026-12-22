@@ -6,24 +6,28 @@ const CIRCUITS = [
   {
     id: 'lentera', name: 'Sungai Lentera', sub: 'Lantern River · gentle opener',
     sky: 0xaee6dd, fog: 0xcdf0e2, water: 0x1a9a8c, bank: 0x3f9e6e, accent: 0xe94f3d,
+    biome: 'lantern noon', ground: 0x8fce8f, hill: 0x6fb98a, leaf: [0x2f8f57,0x57a773,0xe88bb0], sun: 0xfff1cf, sunPos: [90,130,50],
     points: [[0,-150],[70,-138],[118,-92],[104,-30],[128,34],[92,96],[30,132],[-42,124],[-104,84],[-126,16],[-98,-58],[-52,-122]],
     bends: ['Gerbang Lentera','Tikungan Perahu Kertas','Sikut Bambu Kuning','Belokan Pasar Malam','Jembatan Merah','Pusaran Kembang','Lengkung Genderang','Muara Kecil','Tikungan Layangan Putus','Sikut Penjaga Sungai','Belokan Fajar','Garis Festival'],
   },
   {
     id: 'bambu', name: 'Kanal Bambu', sub: 'Bamboo Canal · tight and twisty',
-    sky: 0xb8ecd8, fog: 0xd4f2df, water: 0x15917e, bank: 0x2f8f57, accent: 0xe8a13a,
+    sky: 0x9fd8b4, fog: 0xbfe3c8, water: 0x0e6e5c, bank: 0x1e6b3c, accent: 0xe8a13a,
+    biome: 'bamboo shade', ground: 0x4d9a5f, hill: 0x2e7d4f, leaf: [0x14532d,0x2f8f57,0x7bc47f], sun: 0xeaffd0, sunPos: [40,150,20],
     points: [[0,-140],[58,-128],[44,-74],[96,-44],[70,6],[116,52],[62,104],[8,76],[-38,116],[-96,88],[-70,28],[-118,-18],[-76,-72],[-96,-122],[-40,-104]],
     bends: ['Mulut Kanal','Sikut Bambu Rapat','Belokan Rumpun','Tikungan Pancing','Jembatan Bambu','Lengkung Kabut','Pusaran Daun','Sikut Penebang','Belokan Sunyi','Tikungan Arus Balik','Lorong Hijau','Gerbang Bambu'],
   },
   {
     id: 'muara', name: 'Muara Naga', sub: 'Dragon Estuary · fast and wide',
-    sky: 0xfdeecb, fog: 0xf7e8c4, water: 0x1b8fb0, bank: 0x4da06a, accent: 0xe84393,
+    sky: 0xffb26b, fog: 0xffcf9e, water: 0x146b8a, bank: 0x7a7a3a, accent: 0xe84393,
+    biome: 'estuary sunset', ground: 0xa8a05e, hill: 0x8a7a4a, leaf: [0x5a7a3a,0x8a9a4a,0xe86a4a], sun: 0xffd9a0, sunPos: [-140,55,60],
     points: [[0,-168],[96,-150],[158,-84],[132,-6],[168,66],[104,138],[16,158],[-78,136],[-150,78],[-128,-8],[-162,-84],[-84,-148]],
     bends: ['Mulut Naga','Tikungan Sisik Emas','Belokan Pasang','Sikut Ombak Kecil','Lengkung Karang','Pusaran Muara','Jembatan Pasang Surut','Belokan Nelayan','Tikungan Angin Laut','Sikut Perahu Layar','Lengkung Senja','Gerbang Muara'],
   },
   {
     id: 'kembang', name: 'Danau Kembang', sub: 'Blossom Lake · festival final',
-    sky: 0xf6d9e8, fog: 0xf3dfec, water: 0x2a9db5, bank: 0x57a773, accent: 0x7b4fd0,
+    sky: 0xf9c6e0, fog: 0xf6d9ec, water: 0x5a6fd0, bank: 0x7ab87a, accent: 0x7b4fd0,
+    biome: 'blossom dawn', ground: 0xa8d8a0, hill: 0x8ab8a8, leaf: [0xe88bb0,0xf2b8d0,0x57a773], sun: 0xffe3ec, sunPos: [120,80,-40],
     points: [[0,-146],[76,-120],[58,-58],[112,-22],[84,44],[126,96],[52,140],[-16,104],[-70,142],[-126,92],[-88,30],[-130,-34],[-78,-96],[-34,-128]],
     bends: ['Gerbang Kembang','Tikungan Kelopak','Belokan Teratai','Sikut Lebah','Lengkung Pelangi','Pusaran Bunga','Jembatan Kembang Api','Belokan Pengantin','Tikungan Hujan Kelopak','Sikut Danau Tenang','Lengkung Bulan','Garis Kembang'],
   },
@@ -103,3 +107,8 @@ const FEATS = [
 
 const ITEM_ROWS_U = [0.16, 0.40, 0.64, 0.96];
 const SHORTCUT_U = [0.53, 0.66];
+// boost pads on the water: gold drum pads, drive over to surge
+const BOOST_PADS = [
+  { u: 0.08, lat: -3.4 }, { u: 0.28, lat: 3.4 }, { u: 0.47, lat: 0 },
+  { u: 0.72, lat: -3.4 }, { u: 0.88, lat: 3.4 }, { u: 0.948, lat: 3.2 },
+];

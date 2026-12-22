@@ -564,6 +564,19 @@ function updateRacer(r, dt) {
       }
     }
   }
+  // boost pads: surge on contact, short per-racer cooldown
+  r.padCd = Math.max(0, (r.padCd || 0) - dt);
+  if (!r.finished && r.padCd <= 0 && r.spinT <= 0) {
+    for (const pad of BOOST_PADS) {
+      const padDist = (r.lap - 1) * world.length + pad.u * world.length;
+      if (prevDist < padDist && r.dist >= padDist && Math.abs(r.lat - pad.lat) < 2.5) {
+        r.boostT = Math.max(r.boostT, 1.5);
+        r.padCd = 2.5;
+        if (r.isPlayer) { sfx.boost(); showBanner('DRUM PAD BOOST!', 0.9); }
+        break;
+      }
+    }
+  }
   // anchor traps
   for (const a of anchors) {
     if (a.owner !== r && prevDist < a.dist && r.dist >= a.dist && Math.abs(r.lat - a.lat) < 2) {
@@ -687,15 +700,17 @@ function stageShot(kind) {
     racers[2].spinT = 0.9;
     showBanner("KITE CUT! RAKA'S BOOST IS YOURS", 99);
   } else if (kind === 'wind') {
+    circuitIdx = 2; loadCircuit(2); // Muara Naga sunset biome
     raceTime = 121.7;
-    set(0, L * 2.58, 4.8, 33, 'cutter');
-    set(1, L * 2.58 + 13, 1.8, 30, null);
-    set(2, L * 2.58 + 30, -3.4, 29, null);
-    set(3, L * 2.58 - 12, -4.4, 28, 'gust');
-    set(4, L * 2.58 - 26, 2.2, 27, null);
-    set(5, L * 2.58 - 54, 4.4, 29, null);
-    set(6, L * 2.58 - 42, -1.6, 26, null);
-    set(7, L * 2.58 - 58, 3.8, 25, null);
+    const L2 = world.length;
+    set(0, L2 * 2.58, 4.8, 33, 'cutter');
+    set(1, L2 * 2.58 + 13, 1.8, 30, null);
+    set(2, L2 * 2.58 + 30, -3.4, 29, null);
+    set(3, L2 * 2.58 - 12, -4.4, 28, 'gust');
+    set(4, L2 * 2.58 - 26, 2.2, 27, null);
+    set(5, L2 * 2.58 - 54, 4.4, 29, null);
+    set(6, L2 * 2.58 - 42, -1.6, 26, null);
+    set(7, L2 * 2.58 - 58, 3.8, 25, null);
     racers.forEach(r => { r.lap = 3; r.prevLap = 3; });
     racers[0].boostT = 1.6; racers[0].shield = true;
     showBanner('FINAL LAP — WIND: WEST', 99);

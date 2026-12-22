@@ -47,8 +47,8 @@ function buildCircuit(scene, circuit) {
 
   const hemi = new THREE.HemisphereLight(0xfff6dd, 0x2b6f66, 0.95);
   group.add(hemi);
-  const sun = new THREE.DirectionalLight(0xfff1cf, 1.55);
-  sun.position.set(90, 130, 50);
+  const sun = new THREE.DirectionalLight(circuit.sun || 0xfff1cf, 1.55);
+  sun.position.set(...(circuit.sunPos || [90, 130, 50]));
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
   sun.shadow.camera.left = -190; sun.shadow.camera.right = 190;
@@ -59,7 +59,7 @@ function buildCircuit(scene, circuit) {
   // festival ground far beyond the banks
   const ground = new THREE.Mesh(
     new THREE.CircleGeometry(340, 40),
-    new THREE.MeshLambertMaterial({ color: 0x8fce8f }));
+    new THREE.MeshLambertMaterial({ color: circuit.ground || 0x8fce8f }));
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.85;
   ground.receiveShadow = true;
   group.add(ground);
@@ -136,7 +136,7 @@ function buildCircuit(scene, circuit) {
     cloud.position.set(Math.cos(ang) * rad, 52 + rnd() * 34, Math.sin(ang) * rad);
     group.add(cloud);
   }
-  const hillMat = new THREE.MeshLambertMaterial({ color: 0x6fb98a });
+  const hillMat = new THREE.MeshLambertMaterial({ color: circuit.hill || 0x6fb98a });
   for (let i = 0; i < 12; i++) {
     const ang = i / 12 * Math.PI * 2 + rnd() * 0.3;
     const hill = new THREE.Mesh(new THREE.ConeGeometry(46 + rnd() * 34, 30 + rnd() * 26, 7), hillMat);
@@ -163,7 +163,7 @@ function buildCircuit(scene, circuit) {
     }
   }
 
-  const leafMats = [0x2f8f57, 0x57a773, 0xe88bb0].map(c => new THREE.MeshLambertMaterial({ color: c }));
+  const leafMats = (circuit.leaf || [0x2f8f57, 0x57a773, 0xe88bb0]).map(c => new THREE.MeshLambertMaterial({ color: c }));
   for (let i = 0; i < 72; i++) {
     const u = i / 72 + rnd() * 0.006;
     const side = i % 2 ? 1 : -1;
@@ -288,8 +288,31 @@ function buildCircuit(scene, circuit) {
     }
   }
 
+  // boost pads: gold drum discs with red chevrons flat on the water
+  const boostPads = [];
+  for (const pad of BOOST_PADS) {
+    const a = at(pad.u, pad.lat, 0.09);
+    const g = new THREE.Group();
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.5, 0.16, 24),
+      new THREE.MeshLambertMaterial({ color: 0xffcf4d, emissive: 0xcc8f1a, emissiveIntensity: 0.55 }));
+    g.add(disc);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.18, 8, 28),
+      new THREE.MeshLambertMaterial({ color: 0xc73e2e }));
+    ring.rotation.x = Math.PI / 2; ring.position.y = 0.06; g.add(ring);
+    for (let i = 0; i < 2; i++) {
+      const chev = new THREE.Mesh(new THREE.ConeGeometry(1.15, 1.7, 3),
+        new THREE.MeshBasicMaterial({ color: 0xc73e2e }));
+      chev.rotation.x = -Math.PI / 2; chev.rotation.z = Math.PI;
+      chev.position.set(0, 0.14, -0.85 + i * 1.55);
+      chev.scale.y = 1; g.add(chev);
+    }
+    g.position.copy(a.pos);
+    g.rotation.y = a.heading;
+    group.add(g); boostPads.push(g);
+  }
+
   scene.add(group);
-  return { group, curve, length, at, itemLanterns };
+  return { group, curve, length, at, itemLanterns, boostPads };
 }
 
 // One dragon-kart: kart body + wheels (variant B), dragon head/tail,
